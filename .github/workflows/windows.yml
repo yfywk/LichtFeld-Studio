@@ -15,11 +15,11 @@ on:
 
 jobs:
   windows-preflight:
-    if: github.repository == 'MrNeRF/LichtFeld-Studio' || github.event.pull_request.base.repo.full_name == 'MrNeRF/LichtFeld-Studio'
+    if: true
     uses: ./.github/workflows/windows-build-preflight.yml
 
   test-plugin-venv:
-    if: github.repository == 'MrNeRF/LichtFeld-Studio' || github.event.pull_request.base.repo.full_name == 'MrNeRF/LichtFeld-Studio'
+    if: true
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v7
@@ -90,12 +90,12 @@ jobs:
 
   build-windows:
     needs: windows-preflight
-    if: github.repository == 'MrNeRF/LichtFeld-Studio' || github.event.pull_request.base.repo.full_name == 'MrNeRF/LichtFeld-Studio'
+    if: true
     runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
-        build_type: [Release, Debug]
+        build_type: [Release]
     env:
       VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
       VCPKG_BUILD_TYPE: release
@@ -195,6 +195,20 @@ jobs:
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           set PATH=%CD%\%BUILD_DIR%;%CD%\%BUILD_DIR%\vcpkg_installed\x64-windows\bin;%PATH%
           cmake --build %BUILD_DIR% -j %NUMBER_OF_PROCESSORS%
+
+      - name: Package install tree (fork artifact build)
+        if: always()
+        shell: cmd
+        run: cmake --install %BUILD_DIR% --prefix dist
+
+      - name: Upload distributable package (fork artifact build)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lichtfeld-studio-windows-release
+          path: dist
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Run CPU-only SDL coordinate tests
         # The default app build also builds this isolated, SDL-free test executable.
