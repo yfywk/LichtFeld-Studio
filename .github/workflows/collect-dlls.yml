@@ -1,0 +1,28 @@
+name: Collect vcpkg runtime DLLs
+on:
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore vcpkg_installed cache
+        uses: actions/cache@v6
+        with:
+          path: b/vcpkg_installed
+          key: vcpkg-installed-${{ runner.os }}-prebuilt-ort-v1-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', '.github/overlays/**') }}
+
+      - name: Verify cache hit
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "b\vcpkg_installed\x64-windows\bin")) { throw "vcpkg_installed cache miss - nothing to collect" }
+          (Get-ChildItem "b\vcpkg_installed\x64-windows\bin" -Filter *.dll).Count
+
+      - name: Upload runtime DLLs
+        uses: actions/upload-artifact@v7
+        with:
+          name: vcpkg-runtime-bin
+          path: b/vcpkg_installed/x64-windows/bin
+          retention-days: 30

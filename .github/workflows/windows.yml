@@ -199,7 +199,9 @@ jobs:
       - name: Package install tree (fork artifact build)
         if: always()
         shell: cmd
-        run: cmake --install %BUILD_DIR% --prefix dist
+        run: |
+          cmake --install %BUILD_DIR% --prefix dist
+          copy /Y %BUILD_DIR%\vcpkg_installed\x64-windows\bin\*.dll dist\bin\
 
       - name: Upload distributable package (fork artifact build)
         if: always()
