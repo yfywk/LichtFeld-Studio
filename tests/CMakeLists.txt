@@ -816,6 +816,7 @@ set(TEST_FILES
     ${POPSPA_TEST_FILES}
     test_mcmc_tensor_ops.cpp
     test_training_cropbox_mask.cpp
+    test_crop_roles.cpp
     test_training_parameters.cpp
     test_property_defaults.cpp
     test_tensor_index_select_uint8.cpp
@@ -862,6 +863,7 @@ set(TEST_FILES
     test_geometry_payload.cpp
     test_selection_chapter.cpp
     test_project_document.cpp
+    test_project_operations.cpp
     test_project_thumbnail_sources.cpp
     test_project_training_copy.cpp
     test_gallery_scene_publication.cpp
@@ -905,6 +907,7 @@ set(TEST_FILES
     test_video_cuda_frame_handoff.cpp
     test_video_hdr_logic.cpp
     test_visualizer_post_work.cpp
+    test_orthographic_zoom.cpp
     test_collision_project_open.cpp
     test_file_association.cpp
     test_panel_registry_animation_demand.cpp
@@ -924,6 +927,7 @@ set(TEST_FILES
     test_expanded_tensor_ops.cpp
     test_bool_any_all.cpp
     test_fused_l1_ssim.cpp
+    test_blur_tolerant_ssim.cpp
     test_masked_ssim_window.cpp
     test_densify_error_map.cpp
     test_screen_share.cpp
@@ -942,6 +946,7 @@ set(TEST_FILES
     test_tensor_kernels_6c_elem.cpp
     test_tensor_lazy_stateful_ops.cpp
     test_fastgs_kernels.cpp
+    test_calibration_correction.cpp
     test_camera_pose_gradient.cpp
     test_ray_depth_step.cpp
     test_color_variance.cpp
@@ -1004,6 +1009,7 @@ set(TEST_FILES
     test_operator_registry_props.cpp
     test_fastgs_analytical_gradients.cpp
     test_normal_prior_decode.cpp
+    test_prior_own_size.cpp
     test_normal_auto_generate.cpp
     test_lens_priors.cpp
     test_metrics_evaluator.cpp
@@ -1040,6 +1046,7 @@ set(TEST_FILES
     test_camera_training_notice.cpp
     test_tensor_nn_ops.cpp
     test_nn_ops.cpp
+    test_llmdet_backbones.cpp
     test_weight_file_paths.cpp
     test_model_cache.cpp
     test_moge2.cpp
@@ -1070,6 +1077,8 @@ set(TEST_FILES
     test_camera_thumbnail_policy.cpp
     test_apriltag_scene_scale.cpp
     test_undistort.cpp
+    test_panorama_views.cpp
+    test_fisheye_views.cpp
     gut_camera_model_cuda.cu
     test_viewport_region_utils.cpp
     test_viewport_interop_decision.cpp
@@ -1311,6 +1320,7 @@ target_link_libraries(lichtfeld_tests PRIVATE
     Zep::Zep
     vterm
     GTest::gtest
+    TBB::tbb
     nanobind-static
     ZLIB::ZLIB
     ${TORCH_LIBRARIES}
